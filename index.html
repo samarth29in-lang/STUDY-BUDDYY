@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUDY BUDDY — Campus Peer Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="text-white antialiased selection:bg-white/25 selection:text-white">
+    <!-- Full-Bleed Blurred Mesh Gradient Backdrop (#1A1B3A, #1F6E7A, #2A8C68) -->
+    <div class="sb-mesh-backdrop" aria-hidden="true">
+      <div class="sb-mesh-orb sb-orb-indigo"></div>
+      <div class="sb-mesh-orb sb-orb-teal"></div>
+      <div class="sb-mesh-orb sb-orb-emerald"></div>
+      <div class="sb-mesh-orb sb-orb-glow"></div>
+      <div class="sb-mesh-scrim"></div>
+    </div>
+
+    <div id="app" class="relative z-10 min-h-screen flex flex-col"></div>
+    <canvas id="sb-confetti-canvas" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true"></canvas>
+    <div id="sb-toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-3 max-w-sm w-[calc(100vw-3rem)] pointer-events-none" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

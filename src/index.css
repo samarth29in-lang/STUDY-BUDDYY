@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #1A1B3A;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #1A1B3A;
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+/* Full-Bleed Atmospheric Blurred Mesh Gradient */
+.sb-mesh-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A1B3A 0%, #1C4860 48%, #226B67 78%, #2A8C68 100%);
+  pointer-events: none;
+}
+
+.sb-mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.78;
+}
+
+.sb-orb-indigo {
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -14%;
+  left: -10%;
+  background: radial-gradient(circle, #1A1B3A 0%, rgba(26, 27, 58, 0) 72%);
+}
+
+.sb-orb-teal {
+  width: 54vw;
+  height: 54vw;
+  max-width: 740px;
+  max-height: 740px;
+  top: 12%;
+  right: -10%;
+  background: radial-gradient(circle, #1F6E7A 0%, rgba(31, 110, 122, 0) 70%);
+}
+
+.sb-orb-emerald {
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  bottom: -18%;
+  left: 28%;
+  background: radial-gradient(circle, #2A8C68 0%, rgba(42, 140, 104, 0) 72%);
+}
+
+.sb-orb-glow {
+  width: 34vw;
+  height: 34vw;
+  max-width: 460px;
+  max-height: 460px;
+  top: 42%;
+  left: 16%;
+  background: radial-gradient(circle, rgba(42, 140, 104, 0.55) 0%, rgba(31, 110, 122, 0) 75%);
+}
+
+.sb-mesh-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(26, 27, 58, 0.12) 0%, rgba(16, 22, 42, 0.42) 100%);
+}
+
+/* Glassmorphic Card & Border Tokens */
+.sb-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sb-glass-soft {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Custom @keyframes float + Frosted Hover Micro-Interaction */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.sb-float-btn {
+  animation: float 3s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-float-btn:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px);
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 32px -6px rgba(42, 140, 104, 0.45),
+    0 0 22px rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Custom Range Slider */
+input[type="range"].sb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].sb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #2A8C68;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].sb-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Select dropdown readable styling on dark glass */
+select option {
+  background-color: #1A1B3A;
+  color: #FFFFFF;
+}
+
+@keyframes sbToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sb-toast-in {
+  animation: sbToastIn 0.24s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-float-btn {
+    animation: none !important;
+  }
+}
